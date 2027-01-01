@@ -1,78 +1,103 @@
-# FocusBoard 🍅
+<h1 align="center">FocusBoard</h1>
 
-A calm, single-file personal focus dashboard — **Pomodoro timer + task list + quick notes + weekly stats** — that runs entirely in your browser. No accounts, no servers, no tracking, works offline.
+<p align="center">A browser-based focus dashboard for timed work, daily tasks, and quick notes.</p>
 
-![status](https://img.shields.io/badge/status-ready-brightgreen) ![deps](https://img.shields.io/badge/dependencies-zero-blue) ![storage](https://img.shields.io/badge/data-local%20only-informational)
+<p align="center">
+  <img src="https://img.shields.io/badge/built_with-HTML%2C%20CSS%20%26%20JavaScript-323330" alt="Built with HTML, CSS, and JavaScript">
+  <img src="https://img.shields.io/badge/runtime_dependencies-0-2563eb" alt="Zero runtime dependencies">
+  <img src="https://img.shields.io/badge/storage-localStorage-0f766e" alt="Storage: localStorage">
+</p>
 
----
+## Overview
 
-## ✨ What it does
+FocusBoard brings a Pomodoro timer, a task list, a scratchpad, and a short view of your focus history into one page. Use it to decide what to work on, run a timed session, and jot down interruptions without leaving the dashboard. The entire app runs from a single HTML file and works offline when opened locally.
 
-| Panel | What you get |
-|---|---|
-| **⏱ Pomodoro timer** | 25 / 5 / 15 minute focus–break cycle with an animated progress ring, auto-switch to breaks, a gentle chime when time's up, and session dots (long break after every 4 focus sessions). |
-| **✅ Today's tasks** | Add, check off, double-click to edit, delete, and "clear completed" (with confirmation). Progress line tells you how many are left. |
-| **📊 Your momentum** | Pomodoros today, focused minutes today, sessions this week, a 7-day bar chart, and a 🔥 day-streak counter. |
-| **📝 Quick notes** | An autosaving scratchpad for stray thoughts. |
-| **🌙 Light / dark theme** | Follows your system preference by default; one click to override. |
-| **⬇️ Export / ⬆️ Import** | Download a JSON backup of everything, restore it on any device. |
-| **🔁 Offline & private** | A single HTML file. All data stays in your own browser's `localStorage`. |
+## Key features
 
-## 🚀 Getting started
+- **Pomodoro timer.** Start, pause, reset, or skip a 25-minute focus session, a 5-minute short break, or a 15-minute long break. An animated ring shows progress, the browser tab shows the remaining time while the timer runs, and an on-screen message signals completion. A chime plays when browser audio is available.
+- **Task list.** Add, edit, complete, reopen, or delete tasks. See how many are open and clear completed tasks together after confirming.
+- **Quick notes.** Capture ideas in a plain-text scratchpad with automatic saving and a live character count.
+- **Focus history.** See today's completed sessions and focused minutes, a rolling seven-day session total, a chart of daily focus minutes, and a streak based on consecutive days with at least one completed focus session.
+- **Responsive layout and themes.** The dashboard stacks its panels on smaller screens and respects reduced-motion preferences. Light or dark mode starts with your system preference and can be overridden from the header.
+- **Portable backups.** Export a dated JSON file and import it in another browser or on another device.
 
-**Option A — just open it**
+## Tech stack
 
-Download this folder and double-click `index.html`. That's it. Works in any modern browser (Chrome, Edge, Firefox, Safari).
+| Technology | Role |
+| --- | --- |
+| HTML and inline SVG | Dashboard controls and timer ring |
+| CSS | Responsive Grid layout, theme variables, and animations |
+| Vanilla JavaScript | Timer, task actions, statistics, and persistence |
+| Browser APIs | Web Storage for local persistence, Web Audio for the chime, and File and Blob APIs for JSON backups |
 
-**Option B — serve it locally** (optional)
+## Local setup
+
+With Git and a modern browser, clone the repository and open [index.html](index.html) from the cloned folder.
 
 ```bash
-cd focusboard
-python3 -m http.server 8000
-# then open http://localhost:8000
+git clone https://github.com/Saranyanalluri/focusBoard.git
+cd focusBoard
 ```
 
-> **Note:** if you preview the file inside an app sandbox (embedded preview), the browser blocks `localStorage` and FocusBoard shows a banner explaining that changes won't persist — download/open the file directly to save data.
+There are no packages to install or build steps. If your browser blocks storage for local files, serve the folder over HTTP. With Python 3 installed, run this from the project directory and open [http://localhost:8000](http://localhost:8000).
 
-## ⌨️ Keyboard shortcuts
+```bash
+python -m http.server 8000 --bind localhost
+```
+
+Use `python3` in place of `python` if that is how Python 3 is installed on your system.
+
+## Usage
+
+1. **Plan your work.** Enter a task and select **Add** or press Enter. Use its check button to complete or reopen it. Double-click the task text to edit it, or use its delete button to remove it.
+2. **Run a session.** Select a timer mode and press **Start**. After a focus session, the timer selects a short break, with a long break every fourth focus round. After a break, it returns to Focus. Press **Start** to begin each new phase. Skipping Focus advances the cycle without logging a completed session.
+3. **Capture notes and check your progress.** Type in **Quick notes** to autosave as you work. Check **Your momentum** for completed sessions, focused minutes, and your streak.
+4. **Manage your data.** Use **Export** to save a backup. **Import** replaces current saved data after confirmation. The header's **Reset** clears tasks, notes, and history and restores the defaults, including the starter tasks.
+
+### Keyboard shortcuts
 
 | Key | Action |
-|---|---|
-| `Space` | Start / pause the timer |
-| `R` | Reset the current timer |
-| `1` / `2` / `3` | Switch to Focus / Short break / Long break |
+| --- | --- |
+| <kbd>Space</kbd> | Start or pause the timer |
+| <kbd>R</kbd> | Reset the current timer |
+| <kbd>1</kbd> | Select Focus |
+| <kbd>2</kbd> | Select Short break |
+| <kbd>3</kbd> | Select Long break |
 
-## 🗂 Project structure
+Timer shortcuts are inactive while you type in the task input or notes.
 
+## Project structure
+
+```text
+focusBoard/
+├── index.html   # Dashboard markup, styles, and application logic
+└── README.md    # Setup, usage, and implementation notes
 ```
-focusboard/
-├── index.html   ← the entire app (HTML + CSS + JS, zero dependencies)
-└── README.md    ← you are here
-```
 
-## 🔧 Customising
+## Data storage and privacy
 
-Everything lives in `index.html` and is clearly commented:
+FocusBoard stores tasks, notes, focus history, and preferences as JSON under the `focusboard.v1` localStorage key. The app uses no accounts, analytics, or backend and makes no application network requests. Saved data belongs to the browser profile and the address used to open the app. Use **Export** and **Import** to move data between browsers or between a local file and a localhost setup. Clearing browser storage removes the saved data. Backup files are readable JSON and may contain private tasks and notes.
 
-- **Timer lengths** — defaults are 25 / 5 / 15 minutes. Change them in two places in the script:
-  `defaultState()` → `settings: { focus: 25, short: 5, long: 15, ... }` (restore with Reset after changing).
-- **Colors** — the whole palette is CSS variables at the top of the `<style>` block (`--accent`, `--focus`, `--short`, `--long`, …).
-- **Streak / chart logic** — in the `renderStats()` function; it reads `state.pomodoros` and `state.focusMinutes`, both keyed by date (`YYYY-MM-DD`).
+## Architecture and implementation
 
-## 🔐 Data & privacy
+- **Single-file architecture.** An inline script keeps dashboard state in memory and updates each panel with browser DOM APIs. Storage writes are debounced, and the dashboard continues to work in memory if its startup storage check fails.
+- **Deadline-based countdown.** The timer recalculates the remaining time from a target timestamp on each tick, avoiding drift from counting interval callbacks. The same remaining time drives the display, tab title, and SVG progress ring.
+- **Date-based statistics.** Completed focus sessions are recorded by local calendar date. The seven-day chart and session totals are calculated from those daily records, with no charting library.
 
-- Everything is stored **only** in your browser under the `localStorage` key `focusboard.v1`.
-- Nothing is ever sent anywhere — the app makes zero network requests.
-- Clearing your browser data (or the **Reset** button) erases everything, so use **Export** if you want a backup.
+## Known limitations
 
-## 🧱 Tech
+- Refreshing or closing the page resets the active countdown and the current four-round cycle. Only completed focus sessions count toward saved statistics.
+- Timer durations have no settings screen, and sessions are tracked for the dashboard as a whole, without per-task history.
+- Browser storage can be unavailable or cleared. There is no automatic cross-device sync.
+- Task editing currently requires a double-click. The completion chime depends on browser audio support and permissions.
 
-Vanilla HTML + CSS + JavaScript, intentionally dependency-free so it keeps working years from now. Uses modern but widely-supported browser features (`color-mix`, CSS custom properties, Web Audio for the chime with a silent fallback).
+## Future improvements
 
-## 🧭 Ideas for later
+- Add an in-app settings panel for timer durations.
+- Make task editing available through a dedicated control and add manual task ordering.
+- Link focus sessions to individual tasks while preserving the daily totals.
+- Restore the running timer and round count after a reload.
 
-- [ ] Editable timer durations in the UI (settings panel)
-- [ ] Per-task pomodoro counts (attach sessions to the selected task)
-- [ ] Drag-to-reorder tasks
-- [ ] Multiple note tabs / markdown preview
-- [ ] Optional ambient sound during focus
+## Author
+
+**Saranya Nalluri** · [GitHub](https://github.com/Saranyanalluri)
